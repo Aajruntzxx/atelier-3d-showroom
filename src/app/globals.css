@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow-x: hidden;
+    background-color: #121417;
+    color: #f2efe9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Ultra-light subtle woven edge texture (never interferes with text readability) */
+.lurik-surface {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.lurik-surface-light {
+  background-image: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.02) 0%,
+    rgba(15, 23, 42, 0) 100%
+  );
+}
+
+.lurik-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lurik-divider-light {
+  height: 1px;
+  background-color: rgba(15, 23, 42, 0.12);
+}
+
+@keyframes priceDeltaFade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-price-delta {
+  animation: priceDeltaFade 2.2s ease-out forwards;
+}
+
+/* Refined scrollbars */
+.showroom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.showroom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.showroom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 157, 160, 0.28);
+  border-radius: 9999px;
+}
+
+.showroom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 157, 160, 0.48);
+}
+
+.showroom-scroll-light::-webkit-scrollbar-thumb {
+  background: rgba(18, 20, 23, 0.2);
+}
+
+.showroom-scroll-light::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 20, 23, 0.38);
+}
