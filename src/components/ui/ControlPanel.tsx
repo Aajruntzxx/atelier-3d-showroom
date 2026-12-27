@@ -1533,7 +1533,7 @@ export function ControlPanel() {
             <span>Opsi Tambahan</span>
             <span className="font-mono">{formatCurrency(breakdown.optionsTotal, true)}</span>
           </div>
-          <div className="flex items-baseline justify-between pt-1.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1.5">
             <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">
               Total Harga
             </span>
@@ -1541,7 +1541,7 @@ export function ControlPanel() {
               {lastPriceDelta && (
                 <span
                   key={lastPriceDelta.id}
-                  className={`animate-price-delta rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${
+                  className={`animate-price-delta whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[9px] font-medium ${
                     isLight
                       ? 'bg-black/10 text-[#121417]'
                       : 'bg-white/15 text-[#F2EFE9]'
@@ -1552,7 +1552,7 @@ export function ControlPanel() {
                     : formatCurrency(lastPriceDelta.amount, true)}
                 </span>
               )}
-              <span className="font-display font-mono text-xl font-bold tracking-tight">
+              <span className="font-display whitespace-nowrap font-mono text-base font-bold tracking-tight sm:text-lg">
                 {formatCurrency(breakdown.totalPrice)}
               </span>
             </div>

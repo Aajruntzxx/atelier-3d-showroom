@@ -226,11 +226,11 @@ export function SummaryModal() {
             </div>
 
             <div className="mt-5 border-t border-white/10 pt-4">
-              <div className="flex items-baseline justify-between">
+              <div className="flex items-baseline justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A9DA0]">
                   Total Harga
                 </span>
-                <span className="font-display font-mono text-2xl font-bold text-[#F2EFE9]">
+                <span className="font-display whitespace-nowrap font-mono text-lg font-bold text-[#F2EFE9] sm:text-xl">
                   {formatCurrency(breakdown.totalPrice)}
                 </span>
               </div>

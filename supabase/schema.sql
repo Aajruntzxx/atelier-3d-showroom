@@ -17,7 +17,7 @@ create table if not exists public.vehicles (
   brand text not null,
   name text not null,
   year integer not null check (year >= 1900 and year <= 2100),
-  base_price numeric(12, 2) not null check (base_price >= 0),
+  base_price numeric(15, 2) not null check (base_price >= 0),
   model_url text not null,
   specs jsonb not null default '{}'::jsonb,
   camera_presets jsonb,
@@ -46,7 +46,7 @@ create table if not exists public.options (
   ),
   name text not null,
   code text not null,
-  price numeric(12, 2) not null default 0 check (price >= 0),
+  price numeric(15, 2) not null default 0 check (price >= 0),
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
@@ -64,7 +64,7 @@ create table if not exists public.saved_configurations (
   vehicle_id uuid not null references public.vehicles(id) on delete cascade,
   title text not null check (char_length(trim(title)) between 1 and 80),
   selected_options jsonb not null default '{}'::jsonb,
-  total_price numeric(12, 2) not null check (total_price >= 0),
+  total_price numeric(15, 2) not null check (total_price >= 0),
   thumbnail_url text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

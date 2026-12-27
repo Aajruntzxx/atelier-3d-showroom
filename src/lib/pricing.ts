@@ -103,9 +103,9 @@ export function calculatePriceBreakdown(
 
 export function formatCurrency(amount: number, showSign = false): string {
   const numeric = Number(amount) || 0;
-  const formatted = new Intl.NumberFormat('en-US', {
+  const formatted = new Intl.NumberFormat('id-ID', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'IDR',
     maximumFractionDigits: 0,
   }).format(Math.abs(numeric));
 
