@@ -116,7 +116,7 @@ export function ShowroomClient({ vehicles, options }: ShowroomClientProps) {
       {/* 3D Showroom Viewport: full-bleed on desktop, split-screen top live preview on mobile when drawer is open */}
       <div
         className={`w-full transition-all duration-300 ease-out lg:h-full ${
-          isMobileDrawerOpen ? 'h-[46dvh]' : 'h-full'
+          isMobileDrawerOpen ? 'h-[40dvh]' : 'h-full'
         }`}
       >
         <Scene />

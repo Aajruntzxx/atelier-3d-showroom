@@ -440,8 +440,8 @@ export function ControlPanel() {
         onChange={handleGlbUpload}
       />
 
-      {/* Panel Header */}
-      <div className="flex items-start justify-between gap-2 px-5 pb-3 pt-4">
+      {/* Panel Header (Desktop: brand/model + Tutup; Mobile: compact 1-row Mobil switcher + Akun to maximize custom area) */}
+      <div className="hidden shrink-0 items-start justify-between gap-2 px-5 pb-3 pt-4 lg:flex">
         <div className="min-w-0">
           <p className={`text-[10px] font-semibold uppercase tracking-[0.22em] ${mutedText}`}>
             {uploadedModelName ? 'Model Kustom .GLB' : activeVehicle?.brand ?? 'BMW'}
@@ -457,36 +457,16 @@ export function ControlPanel() {
           onClick={togglePanelCollapsed}
           title="Sembunyikan panel (Full Showroom)"
           aria-label="Sembunyikan panel"
-          className={`hidden shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors lg:flex ${secondaryBtn}`}
+          className={`flex shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors ${secondaryBtn}`}
         >
           Tutup
         </button>
-        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileDrawerOpen(false);
-              setAuthModalOpen(true);
-            }}
-            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${secondaryBtn}`}
-          >
-            {user ? user.email.split('@')[0] : 'Akun'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileDrawerOpen(false)}
-            aria-label="Tutup panel"
-            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${secondaryBtn}`}
-          >
-            Tutup
-          </button>
-        </div>
       </div>
 
-      {/* Vehicle Switcher (always accessible on mobile drawer, and whenever > 1 car exists) */}
-      {activeVehicle && (
-        <div className={`px-4 pb-2.5 ${vehicles.length > 1 ? '' : 'lg:hidden'}`}>
-          <label className="sr-only" htmlFor="panel-vehicle-select">
+      {/* Desktop Vehicle Switcher (only when > 1 vehicle exists) */}
+      {activeVehicle && vehicles.length > 1 && (
+        <div className="hidden shrink-0 px-4 pb-2.5 lg:block">
+          <label className="sr-only" htmlFor="desktop-vehicle-select">
             Pilih Mobil
           </label>
           <div className="flex items-center gap-2">
@@ -494,7 +474,7 @@ export function ControlPanel() {
               Mobil
             </span>
             <select
-              id="panel-vehicle-select"
+              id="desktop-vehicle-select"
               value={activeVehicle.id}
               onChange={(e) => setActiveVehicle(e.target.value)}
               className={`min-w-0 flex-1 rounded-xl border px-3 py-2 text-xs font-semibold outline-none transition-colors ${
@@ -516,6 +496,42 @@ export function ControlPanel() {
           </div>
         </div>
       )}
+
+      {/* Mobile Compact 1-Row Header: Vehicle Switcher + Akun (zero duplicate title/Tutup!) */}
+      <div className="flex shrink-0 items-center gap-2 px-3.5 pb-2 pt-0.5 lg:hidden">
+        {activeVehicle && (
+          <select
+            aria-label="Pilih Mobil"
+            value={activeVehicle.id}
+            onChange={(e) => setActiveVehicle(e.target.value)}
+            className={`min-w-0 flex-1 rounded-xl border px-3 py-1.5 text-xs font-semibold outline-none transition-colors ${
+              isLight
+                ? 'border-black/15 bg-black/[0.04] text-[#121417] focus:border-[#121417]/50'
+                : 'border-white/15 bg-white/[0.06] text-[#F2EFE9] focus:border-white/50'
+            }`}
+          >
+            {vehicles.map((v) => (
+              <option
+                key={v.id}
+                value={v.id}
+                className={isLight ? 'bg-[#F2EFE9] text-[#121417]' : 'bg-[#1B1E23] text-[#F2EFE9]'}
+              >
+                {v.name} · {formatCurrency(v.base_price)}
+              </option>
+            ))}
+          </select>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setMobileDrawerOpen(false);
+            setAuthModalOpen(true);
+          }}
+          className={`shrink-0 rounded-xl border px-3 py-1.5 text-[11px] font-medium ${secondaryBtn}`}
+        >
+          {user ? user.email.split('@')[0] : 'Akun'}
+        </button>
+      </div>
 
       {/* Active Editing Banner */}
       {editingConfigId && editingConfigTitle && (
@@ -540,7 +556,7 @@ export function ControlPanel() {
       )}
 
       {/* Larger, Touch-Friendly Unified Neutral 5-Step Guided Stepper */}
-      <div className="px-4 pb-3.5">
+      <div className="shrink-0 px-3.5 pb-2 lg:px-4 lg:pb-3.5">
         <div className="grid grid-cols-5 gap-1.5">
           {STEPS.map((step, idx) => {
             const active = idx === stepIndex;
@@ -550,7 +566,7 @@ export function ControlPanel() {
                 key={step.id}
                 type="button"
                 onClick={() => goToStep(idx)}
-                className={`flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-xl border px-1 py-2.5 text-center transition-all active:scale-[0.97] ${
+                className={`flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-xl border px-1 py-1.5 text-center transition-all active:scale-[0.97] lg:min-h-[60px] lg:gap-1.5 lg:py-2.5 ${
                   active
                     ? isLight
                       ? 'border-[#121417]/70 bg-[#121417]/10 text-[#121417] shadow-sm'
@@ -565,7 +581,7 @@ export function ControlPanel() {
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                  className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold lg:h-7 lg:w-7 lg:text-xs ${
                     active
                       ? isLight
                         ? 'bg-[#121417] text-[#F2EFE9]'
@@ -581,7 +597,7 @@ export function ControlPanel() {
                 >
                   {idx + 1}
                 </span>
-                <span className="max-w-full truncate text-[10px] font-semibold leading-tight tracking-tight sm:text-[10.5px]">
+                <span className="max-w-full truncate text-[9.5px] font-semibold leading-tight tracking-tight lg:text-[10.5px]">
                   {step.label}
                 </span>
               </button>
@@ -590,12 +606,12 @@ export function ControlPanel() {
         </div>
       </div>
 
-      <div className={`border-t ${dividerClass}`} />
+      <div className={`shrink-0 border-t ${dividerClass}`} />
 
-      {/* Scrollable Options Area with Soft Gradient Fade Mask Above Sticky Footer */}
-      <div className="relative flex-1 min-h-0">
+      {/* Scrollable Options Area (overflow-hidden + z-10 footer guarantees ZERO overlap!) */}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
         <div
-          className={`h-full space-y-5 overflow-y-auto px-5 pb-10 pt-4 showroom-scroll ${
+          className={`h-full space-y-4 overflow-y-auto px-4 pb-8 pt-3 showroom-scroll lg:space-y-5 lg:px-5 lg:pb-10 lg:pt-4 ${
             isLight ? 'showroom-scroll-light' : ''
           }`}
         >
@@ -1570,19 +1586,19 @@ export function ControlPanel() {
         />
       </div>
 
-      {/* Sticky Footer: Calm Step Hierarchy + Live Price */}
-      <div className={`space-y-3 border-t px-5 py-4 transition-colors duration-300 ${footerClass}`}>
+      {/* Sticky Footer: Compact on mobile so options have generous room; solid z-10 prevents bleed-through */}
+      <div className={`relative z-10 shrink-0 space-y-2 border-t px-4 py-2.5 transition-colors duration-300 lg:space-y-3 lg:px-5 lg:py-4 ${footerClass}`}>
         <div className="space-y-1 text-xs">
-          <div className={`flex justify-between ${mutedText}`}>
+          <div className={`hidden justify-between lg:flex ${mutedText}`}>
             <span>Harga Dasar</span>
             <span className="font-mono">{formatCurrency(breakdown.basePrice)}</span>
           </div>
-          <div className={`flex justify-between ${mutedText}`}>
+          <div className={`hidden justify-between lg:flex ${mutedText}`}>
             <span>Opsi Tambahan</span>
             <span className="font-mono">{formatCurrency(breakdown.optionsTotal, true)}</span>
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1.5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 lg:pt-1.5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] lg:text-[11px]">
               Total Harga
             </span>
             <div className="flex items-center gap-2">
@@ -1600,7 +1616,7 @@ export function ControlPanel() {
                     : formatCurrency(lastPriceDelta.amount, true)}
                 </span>
               )}
-              <span className="font-display whitespace-nowrap font-mono text-base font-bold tracking-tight sm:text-lg">
+              <span className="font-display whitespace-nowrap font-mono text-sm font-bold tracking-tight lg:text-lg">
                 {formatCurrency(breakdown.totalPrice)}
               </span>
             </div>
@@ -1732,14 +1748,14 @@ export function ControlPanel() {
       {isMobileDrawerOpen && (
         <aside
           className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out lg:hidden ${
-            isMobileExpanded ? 'h-[78dvh]' : 'h-[54dvh]'
+            isMobileExpanded ? 'h-[82dvh]' : 'h-[60dvh]'
           } ${surfaceClass}`}
         >
           {/* Non-blocking handle bar with Luas / Ringkas toggle */}
           <button
             type="button"
             onClick={() => setIsMobileExpanded((prev) => !prev)}
-            className="flex shrink-0 items-center justify-center gap-2.5 py-2 active:opacity-70"
+            className="flex shrink-0 items-center justify-center gap-2.5 py-1.5 active:opacity-70"
             aria-label={isMobileExpanded ? 'Ringkas panel' : 'Perluas panel'}
           >
             <span
@@ -1749,7 +1765,7 @@ export function ControlPanel() {
               {isMobileExpanded ? 'Ringkas' : 'Luas'}
             </span>
           </button>
-          <div className="min-h-0 flex-1">{panelBody}</div>
+          <div className="min-h-0 flex-1 overflow-hidden">{panelBody}</div>
         </aside>
       )}
     </>
