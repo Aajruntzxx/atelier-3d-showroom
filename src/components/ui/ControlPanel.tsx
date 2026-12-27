@@ -275,6 +275,9 @@ export function ControlPanel() {
   const [dragOffsetY, setDragOffsetY] = useState(0);
   const [isDraggingSheet, setIsDraggingSheet] = useState(false);
   const dragStartYRef = useRef<number | null>(null);
+  const desktopPanelRef = useRef<HTMLElement | null>(null);
+  const mobilePanelRef = useRef<HTMLElement | null>(null);
+  const outsideTapStartRef = useRef<{ x: number; y: number } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -285,6 +288,70 @@ export function ControlPanel() {
       dragStartYRef.current = null;
     }
   }, [isMobileDrawerOpen]);
+
+  // Click / tap outside Control Panel closes it on BOTH desktop & mobile
+  // (distinguishes quick tap < 6px from drag/orbit so rotating the 3D car never closes the panel!)
+  useEffect(() => {
+    const isInsideProtectedElement = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return false;
+      if (desktopPanelRef.current?.contains(target)) return true;
+      if (mobilePanelRef.current?.contains(target)) return true;
+      if (target.closest('header')) return true;
+      if (target.closest('[aria-label="Preset kamera"]')) return true;
+      if (target.closest('[aria-label="Kontrol cepat"]')) return true;
+      if (target.closest('[data-keep-panel-open]')) return true;
+      if (target.closest('button, a, input, select, textarea, [role="dialog"]')) return true;
+      return false;
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (isAuthModalOpen || isGarageOpen || isSummaryModalOpen) {
+        outsideTapStartRef.current = null;
+        return;
+      }
+      if (!isMobileDrawerOpen && isPanelCollapsed) {
+        outsideTapStartRef.current = null;
+        return;
+      }
+      if (isInsideProtectedElement(e.target)) {
+        outsideTapStartRef.current = null;
+        return;
+      }
+      outsideTapStartRef.current = { x: e.clientX, y: e.clientY };
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      const start = outsideTapStartRef.current;
+      outsideTapStartRef.current = null;
+      if (!start) return;
+
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.hypot(dx, dy) >= 6) return; // User dragged to rotate 3D car — keep panel open!
+
+      const isMobile = window.innerWidth < 1024;
+      if (isMobile && isMobileDrawerOpen) {
+        setMobileDrawerOpen(false);
+      } else if (!isMobile && !isPanelCollapsed) {
+        setPanelCollapsed(true);
+      }
+    };
+
+    document.addEventListener('pointerdown', onPointerDown, true);
+    document.addEventListener('pointerup', onPointerUp, true);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      document.removeEventListener('pointerup', onPointerUp, true);
+    };
+  }, [
+    isAuthModalOpen,
+    isGarageOpen,
+    isSummaryModalOpen,
+    isMobileDrawerOpen,
+    isPanelCollapsed,
+    setMobileDrawerOpen,
+    setPanelCollapsed,
+  ]);
 
   // Responsive keyboard shortcuts: Esc closes panel, P toggles desktop panel
   useEffect(() => {
@@ -1830,6 +1897,7 @@ export function ControlPanel() {
     <>
       {!isPanelCollapsed && (
         <aside
+          ref={desktopPanelRef}
           className={`fixed bottom-4 right-4 top-4 z-30 hidden w-[356px] overflow-hidden rounded-2xl border shadow-panel backdrop-blur-xl transition-colors duration-300 lg:block ${surfaceClass}`}
         >
           {panelBody}
@@ -1838,6 +1906,7 @@ export function ControlPanel() {
 
       {isMobileDrawerOpen && (
         <aside
+          ref={mobilePanelRef}
           style={{
             transform: dragOffsetY !== 0 ? `translateY(${Math.max(0, dragOffsetY)}px)` : undefined,
           }}
