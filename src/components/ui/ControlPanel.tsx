@@ -403,8 +403,8 @@ export function ControlPanel() {
 
   // Unified calm editorial palette (Putih Lontar #EDEAE3 primary CTA, zero cyan/amber clash)
   const surfaceClass = isLight
-    ? 'bg-[#F2EFE9]/92 border-black/10 text-[#121417]'
-    : 'bg-[#1B1E23]/92 border-white/10 text-[#F2EFE9]';
+    ? 'bg-[#F2EFE9]/95 border-black/15 text-[#121417]'
+    : 'bg-[#1B1E23]/95 border-white/15 text-[#F2EFE9]';
 
   const footerClass = isLight
     ? 'bg-[#F2EFE9] border-black/10'
@@ -422,7 +422,7 @@ export function ControlPanel() {
     : 'bg-[#EDEAE3] text-[#121417] hover:bg-white';
   const secondaryBtn = isLight
     ? 'border-black/15 text-[#121417]/75 hover:border-black/35 hover:text-[#121417]'
-    : 'border-white/12 text-[#9A9DA0] hover:border-white/30 hover:text-[#F2EFE9]';
+    : 'border-white/15 text-[#9A9DA0] hover:border-white/30 hover:text-[#F2EFE9]';
 
   const scrollFadeClass = isLight
     ? 'from-[#F2EFE9] via-[#F2EFE9]/70 to-transparent'
@@ -1544,7 +1544,7 @@ export function ControlPanel() {
                   className={`animate-price-delta rounded-full px-2 py-0.5 font-mono text-[10px] font-medium ${
                     isLight
                       ? 'bg-black/10 text-[#121417]'
-                      : 'bg-white/12 text-[#F2EFE9]'
+                      : 'bg-white/15 text-[#F2EFE9]'
                   }`}
                 >
                   {lastPriceDelta.amount === 0
@@ -1684,18 +1684,20 @@ export function ControlPanel() {
       {isMobileDrawerOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
-            className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+            className={`absolute inset-0 backdrop-blur-sm transition-colors duration-300 ${
+              isLight ? 'bg-[#121417]/35' : 'bg-black/60'
+            }`}
             onClick={() => setMobileDrawerOpen(false)}
           />
           <aside
-            className={`absolute inset-x-0 bottom-0 h-[80vh] overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-colors duration-300 ${surfaceClass}`}
+            className={`absolute inset-x-0 bottom-0 flex max-h-[85dvh] h-[82vh] flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-colors duration-300 ${surfaceClass}`}
           >
-            <div className="flex justify-center pt-2">
+            <div className="flex shrink-0 justify-center pt-2.5 pb-1">
               <span
-                className={`h-1 w-10 rounded-full ${isLight ? 'bg-black/20' : 'bg-white/20'}`}
+                className={`h-1 w-10 rounded-full ${isLight ? 'bg-black/20' : 'bg-white/25'}`}
               />
             </div>
-            <div className="h-[calc(80vh-12px)]">{panelBody}</div>
+            <div className="min-h-0 flex-1">{panelBody}</div>
           </aside>
         </div>
       )}

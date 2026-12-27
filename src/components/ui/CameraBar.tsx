@@ -127,8 +127,8 @@ export function CameraBar() {
   const isLight = studioOpt?.metadata.theme === 'light';
 
   const pillClass = isLight
-    ? 'bg-[#F2EFE9]/82 border-black/12 text-[#121417]'
-    : 'bg-[#1B1E23]/88 border-white/12 text-[#F2EFE9]';
+    ? 'bg-[#F2EFE9]/85 border-black/15 text-[#121417]'
+    : 'bg-[#1B1E23]/90 border-white/15 text-[#F2EFE9]';
 
   const inactiveText = isLight
     ? 'text-[#121417]/70 hover:text-[#121417] hover:bg-black/[0.06]'
@@ -139,7 +139,7 @@ export function CameraBar() {
     : 'bg-[#EDEAE3] text-[#121417] shadow-sm';
 
   const activeToggleClass = isLight
-    ? 'bg-[#121417]/12 text-[#121417] border border-[#121417]/40 font-semibold'
+    ? 'bg-[#121417]/15 text-[#121417] border border-[#121417]/40 font-semibold'
     : 'bg-white/[0.14] text-[#F2EFE9] border border-white/45 font-semibold';
 
   const gasButtonClass = isLight
@@ -185,7 +185,7 @@ export function CameraBar() {
           <span className="font-mono text-xs font-bold">
             {rpm} RPM
           </span>
-          <div className={`h-1.5 flex-1 overflow-hidden rounded-full ${isLight ? 'bg-black/12' : 'bg-white/15'}`}>
+          <div className={`h-1.5 flex-1 overflow-hidden rounded-full ${isLight ? 'bg-black/15' : 'bg-white/15'}`}>
             <div
               className={`h-full rounded-full transition-all duration-75 ${
                 isLight ? 'bg-[#121417]' : 'bg-[#EDEAE3]'
@@ -207,8 +207,8 @@ export function CameraBar() {
             hasInteracted ? 'pointer-events-none opacity-0' : 'opacity-100'
           } ${
             isLight
-              ? 'border-black/10 bg-[#F2EFE9]/82 text-[#121417]/75'
-              : 'border-white/12 bg-[#1B1E23]/82 text-[#F2EFE9]/80'
+              ? 'border-black/10 bg-[#F2EFE9]/85 text-[#121417]/75'
+              : 'border-white/15 bg-[#1B1E23]/85 text-[#F2EFE9]/80'
           }`}
         >
           Seret untuk memutar · Scroll zoom · Tahan Space untuk gas · Tombol 1–5 ubah kamera

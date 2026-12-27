@@ -34,12 +34,12 @@ export function TopBar() {
   const isLight = studioOpt?.metadata.theme === 'light';
 
   const glassClass = isLight
-    ? 'bg-[#F2EFE9]/82 border-black/12 text-[#121417]'
-    : 'bg-[#1B1E23]/88 border-white/12 text-[#F2EFE9]';
+    ? 'bg-[#F2EFE9]/85 border-black/15 text-[#121417]'
+    : 'bg-[#1B1E23]/90 border-white/15 text-[#F2EFE9]';
 
   const menuClass = isLight
-    ? 'bg-[#F2EFE9]/96 border-black/12 text-[#121417]'
-    : 'bg-[#1B1E23]/96 border-white/12 text-[#F2EFE9]';
+    ? 'bg-[#F2EFE9]/95 border-black/15 text-[#121417]'
+    : 'bg-[#1B1E23]/95 border-white/15 text-[#F2EFE9]';
 
   const subtleText = isLight ? 'text-[#121417]/60' : 'text-[#9A9DA0]';
   const subtleBtn = isLight ? 'hover:bg-black/[0.06]' : 'hover:bg-white/10';

@@ -229,7 +229,7 @@ function StudioBackdropArt({
       {/* Subtle architectural corner frame ticks */}
       <div
         className={`absolute bottom-24 left-6 hidden flex-col gap-1 text-[9px] font-medium uppercase tracking-[0.28em] sm:flex ${
-          isLight ? 'text-[#121417]/30' : 'text-[#F2EFE9]/22'
+          isLight ? 'text-[#121417]/30' : 'text-[#F2EFE9]/25'
         }`}
       >
         <span>7°42&apos;S · 110°36&apos;E</span>
