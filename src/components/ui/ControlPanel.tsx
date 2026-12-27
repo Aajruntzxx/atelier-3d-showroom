@@ -1587,7 +1587,7 @@ export function ControlPanel() {
       </div>
 
       {/* Sticky Footer: Compact on mobile so options have generous room; solid z-10 prevents bleed-through */}
-      <div className={`relative z-10 shrink-0 space-y-2 border-t px-4 py-2.5 transition-colors duration-300 lg:space-y-3 lg:px-5 lg:py-4 ${footerClass}`}>
+      <div className={`relative z-10 shrink-0 space-y-1.5 border-t px-4 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2 transition-colors duration-300 lg:space-y-3 lg:px-5 lg:py-4 ${footerClass}`}>
         <div className="space-y-1 text-xs">
           <div className={`hidden justify-between lg:flex ${mutedText}`}>
             <span>Harga Dasar</span>
@@ -1693,20 +1693,20 @@ export function ControlPanel() {
             )}
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-1 lg:space-y-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={stepIndex === 0}
                 onClick={() => goToStep(stepIndex - 1)}
-                className={`rounded-xl border px-4 py-2.5 text-xs font-medium transition-colors disabled:opacity-30 ${secondaryBtn}`}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors disabled:opacity-30 lg:px-4 lg:py-2.5 ${secondaryBtn}`}
               >
                 Kembali
               </button>
               <button
                 type="button"
                 onClick={() => goToStep(stepIndex + 1)}
-                className={`flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold tracking-[0.04em] transition-all active:scale-[0.98] ${primaryBtn}`}
+                className={`flex-1 rounded-xl px-4 py-2 text-xs font-semibold tracking-[0.04em] transition-all active:scale-[0.98] lg:py-2.5 ${primaryBtn}`}
               >
                 Lanjut
               </button>
@@ -1715,7 +1715,7 @@ export function ControlPanel() {
               <button
                 type="button"
                 onClick={() => openSaveDialog(false)}
-                className={`py-1 text-[11px] font-medium transition-colors ${mutedText} hover:opacity-100`}
+                className={`py-0.5 text-[11px] font-medium transition-colors lg:py-1 ${mutedText} hover:opacity-100`}
               >
                 {editingConfigId ? 'Perbarui Konfigurasi' : 'Simpan Konfigurasi'}
               </button>
@@ -1748,7 +1748,7 @@ export function ControlPanel() {
       {isMobileDrawerOpen && (
         <aside
           className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out lg:hidden ${
-            isMobileExpanded ? 'h-[82dvh]' : 'h-[60dvh]'
+            isMobileExpanded ? 'h-[78dvh]' : 'h-[44dvh]'
           } ${surfaceClass}`}
         >
           {/* Non-blocking handle bar with Luas / Ringkas toggle */}

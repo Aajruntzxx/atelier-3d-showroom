@@ -287,8 +287,8 @@ export function TopBar() {
       </div>
       </div>
 
-      {/* Mobile Vehicle Bar / Switcher (always visible on < sm screens!) */}
-      {activeVehicle && (
+      {/* Mobile Vehicle Bar / Switcher (hidden while drawer is open so the 3D car gets full headroom) */}
+      {activeVehicle && !isMobileDrawerOpen && (
         <div className="pointer-events-auto relative flex w-full sm:hidden">
           {vehicles.length <= 1 ? (
             <div

@@ -113,10 +113,10 @@ export function ShowroomClient({ vehicles, options }: ShowroomClientProps) {
 
   return (
     <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#121417]">
-      {/* 3D Showroom Viewport: full-bleed on desktop, split-screen top live preview on mobile when drawer is open */}
+      {/* 3D Showroom Viewport: full-bleed on desktop, larger top live preview (56dvh) on mobile */}
       <div
         className={`w-full transition-all duration-300 ease-out lg:h-full ${
-          isMobileDrawerOpen ? 'h-[40dvh]' : 'h-full'
+          isMobileDrawerOpen ? 'h-[56dvh]' : 'h-full'
         }`}
       >
         <Scene />
