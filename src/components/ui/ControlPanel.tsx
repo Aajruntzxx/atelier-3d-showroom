@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useConfiguratorStore, getActiveOptionByCategory } from '@/store/useConfiguratorStore';
 import { calculatePriceBreakdown, formatCurrency, formatDelta } from '@/lib/pricing';
 import { uploadConfigThumbnail } from '@/lib/supabase/storage';
@@ -247,7 +247,11 @@ export function ControlPanel() {
   const focusCameraTarget = useConfiguratorStore((s) => s.focusCameraTarget);
   const setSummaryModalOpen = useConfiguratorStore((s) => s.setSummaryModalOpen);
   const isPanelCollapsed = useConfiguratorStore((s) => s.isPanelCollapsed);
+  const setPanelCollapsed = useConfiguratorStore((s) => s.setPanelCollapsed);
   const togglePanelCollapsed = useConfiguratorStore((s) => s.togglePanelCollapsed);
+  const isAuthModalOpen = useConfiguratorStore((s) => s.isAuthModalOpen);
+  const isGarageOpen = useConfiguratorStore((s) => s.isGarageOpen);
+  const isSummaryModalOpen = useConfiguratorStore((s) => s.isSummaryModalOpen);
   const lastPriceDelta = useConfiguratorStore((s) => s.lastPriceDelta);
   const clearLastPriceDelta = useConfiguratorStore((s) => s.clearLastPriceDelta);
   const screenshotFn = useConfiguratorStore((s) => s.screenshotFn);
@@ -268,7 +272,94 @@ export function ControlPanel() {
   const [saveAsNew, setSaveAsNew] = useState(false);
   const [configTitle, setConfigTitle] = useState('');
   const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const [dragOffsetY, setDragOffsetY] = useState(0);
+  const [isDraggingSheet, setIsDraggingSheet] = useState(false);
+  const dragStartYRef = useRef<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!isMobileDrawerOpen) {
+      setIsMobileExpanded(false);
+      setDragOffsetY(0);
+      setIsDraggingSheet(false);
+      dragStartYRef.current = null;
+    }
+  }, [isMobileDrawerOpen]);
+
+  // Responsive keyboard shortcuts: Esc closes panel, P toggles desktop panel
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target;
+      const isTyping =
+        target instanceof HTMLElement &&
+        (['input', 'textarea', 'select'].includes(target.tagName.toLowerCase()) ||
+          target.isContentEditable);
+      if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isAuthModalOpen || isGarageOpen || isSummaryModalOpen || showSaveInput) return;
+
+      if (e.key === 'Escape') {
+        if (isMobileDrawerOpen) {
+          setMobileDrawerOpen(false);
+        } else if (!isPanelCollapsed) {
+          setPanelCollapsed(true);
+        }
+      } else if (e.key.toLowerCase() === 'p') {
+        togglePanelCollapsed();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    isAuthModalOpen,
+    isGarageOpen,
+    isSummaryModalOpen,
+    showSaveInput,
+    isMobileDrawerOpen,
+    isPanelCollapsed,
+    setMobileDrawerOpen,
+    setPanelCollapsed,
+    togglePanelCollapsed,
+  ]);
+
+  const handleSheetPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStartYRef.current = e.clientY;
+    setIsDraggingSheet(true);
+    setDragOffsetY(0);
+  };
+
+  const handleSheetPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragStartYRef.current === null) return;
+    const deltaY = e.clientY - dragStartYRef.current;
+    // Allow dragging down freely and slight elastic pull up
+    setDragOffsetY(Math.max(-90, deltaY));
+  };
+
+  const handleSheetPointerEnd = () => {
+    if (dragStartYRef.current === null) return;
+    const deltaY = dragOffsetY;
+    dragStartYRef.current = null;
+    setIsDraggingSheet(false);
+    setDragOffsetY(0);
+
+    if (Math.abs(deltaY) < 10) {
+      // Quick tap toggles Luas / Ringkas
+      setIsMobileExpanded((prev) => !prev);
+      return;
+    }
+
+    if (deltaY > 65) {
+      // Swipe down: Luas -> Ringkas, or Ringkas -> Close drawer
+      if (isMobileExpanded) {
+        setIsMobileExpanded(false);
+      } else {
+        setMobileDrawerOpen(false);
+      }
+    } else if (deltaY < -45) {
+      // Swipe up: Expand to Luas
+      setIsMobileExpanded(true);
+    }
+  };
 
   useEffect(() => {
     if (!lastPriceDelta) return;
@@ -1747,24 +1838,37 @@ export function ControlPanel() {
 
       {isMobileDrawerOpen && (
         <aside
-          className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out lg:hidden ${
-            isMobileExpanded ? 'h-[78dvh]' : 'h-[44dvh]'
-          } ${surfaceClass}`}
+          style={{
+            transform: dragOffsetY !== 0 ? `translateY(${Math.max(0, dragOffsetY)}px)` : undefined,
+          }}
+          className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl lg:hidden ${
+            isDraggingSheet ? 'transition-none' : 'transition-all duration-300 ease-out'
+          } ${isMobileExpanded ? 'h-[78dvh]' : 'h-[44dvh]'} ${surfaceClass}`}
         >
-          {/* Non-blocking handle bar with Luas / Ringkas toggle */}
-          <button
-            type="button"
-            onClick={() => setIsMobileExpanded((prev) => !prev)}
-            className="flex shrink-0 items-center justify-center gap-2.5 py-1.5 active:opacity-70"
-            aria-label={isMobileExpanded ? 'Ringkas panel' : 'Perluas panel'}
+          {/* Swipeable Handle Bar: drag down to close/shrink, drag up or tap to expand */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label={isMobileExpanded ? 'Geser turun untuk ringkas atau tutup panel' : 'Geser naik untuk perluas atau turun untuk tutup'}
+            onPointerDown={handleSheetPointerDown}
+            onPointerMove={handleSheetPointerMove}
+            onPointerUp={handleSheetPointerEnd}
+            onPointerCancel={handleSheetPointerEnd}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsMobileExpanded((prev) => !prev);
+              }
+            }}
+            className="flex shrink-0 cursor-grab touch-none select-none items-center justify-center gap-2.5 py-2.5 active:cursor-grabbing"
           >
             <span
-              className={`h-1 w-10 rounded-full ${isLight ? 'bg-black/25' : 'bg-white/30'}`}
+              className={`h-1.5 w-11 rounded-full ${isLight ? 'bg-black/25' : 'bg-white/30'}`}
             />
-            <span className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${mutedText}`}>
-              {isMobileExpanded ? 'Ringkas' : 'Luas'}
+            <span className={`text-[9px] font-semibold uppercase tracking-[0.16em] ${mutedText}`}>
+              {isMobileExpanded ? 'Ringkas · ↓' : 'Luas · ↓ Tutup'}
             </span>
-          </button>
+          </div>
           <div className="min-h-0 flex-1 overflow-hidden">{panelBody}</div>
         </aside>
       )}
