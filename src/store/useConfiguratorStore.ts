@@ -44,7 +44,7 @@ export const EMPTY_SELECTIONS: SelectedOptionsMap = {
 export const DEFAULT_CUSTOM_LAB: CustomLabState = {
   paintHex: null,
   twoToneRoof: false,
-  rimHex: null,
+  rimHex: '#14171c',
   caliperHex: null,
   seatHex: null,
   seatMaterial: 'leather',

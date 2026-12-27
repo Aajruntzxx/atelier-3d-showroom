@@ -47,24 +47,30 @@ export function getDefaultSelectionsForOptions(
   options: VehicleOption[],
   vehicleId?: string
 ): SelectedOptionsMap {
-  const pick = (category: OptionCategory): string => {
+  const pick = (category: OptionCategory, preferredCodes?: string[]): string => {
     const applicable = options.filter(
       (opt) => opt.category === category && (opt.vehicle_id === null || opt.vehicle_id === vehicleId)
     );
+    if (preferredCodes?.length) {
+      for (const code of preferredCodes) {
+        const match = applicable.find((opt) => opt.code === code);
+        if (match) return match.id;
+      }
+    }
     const included = applicable.find((opt) => opt.price === 0);
     return included?.id ?? applicable[0]?.id ?? '';
   };
 
   return {
-    paint: pick('paint'),
-    finish: pick('finish'),
+    paint: pick('paint', ['putih-kapur']),
+    finish: pick('finish', ['solid']),
     trim: pick('trim'),
     tint: pick('tint'),
     wheel: pick('wheel'),
     caliper: pick('caliper'),
     interior_seat: pick('interior_seat'),
     interior_trim: pick('interior_trim'),
-    studio: pick('studio'),
+    studio: pick('studio', ['dark-studio']),
   };
 }
 

@@ -342,11 +342,11 @@ export default function Scene() {
     showToast('Model .glb dari Supabase belum tersedia — menampilkan fallback 3D', 'info');
   };
 
-  const resolvedPaintColor = customLab.paintHex ?? paintOpt?.metadata.hex ?? '#b84d32';
-  const resolvedMetalness = customLab.metalness ?? finishOpt?.metadata.metalness ?? 0.85;
-  const resolvedRoughness = customLab.roughness ?? finishOpt?.metadata.roughness ?? 0.2;
-  const resolvedClearcoat = customLab.clearcoat ?? finishOpt?.metadata.clearcoat ?? 0.95;
-  const resolvedRimColor = customLab.rimHex ?? wheelOpt?.metadata.rimColor ?? '#b7bec8';
+  const resolvedPaintColor = customLab.paintHex ?? paintOpt?.metadata.hex ?? '#ebe8e1';
+  const resolvedMetalness = customLab.metalness ?? finishOpt?.metadata.metalness ?? 0.08;
+  const resolvedRoughness = customLab.roughness ?? finishOpt?.metadata.roughness ?? 0.14;
+  const resolvedClearcoat = customLab.clearcoat ?? finishOpt?.metadata.clearcoat ?? 0.92;
+  const resolvedRimColor = customLab.rimHex ?? wheelOpt?.metadata.rimColor ?? '#14171c';
   const resolvedCaliperColor =
     customLab.caliperHex ?? caliperOpt?.metadata.hex ?? wheelOpt?.metadata.caliperColor ?? '#d92626';
   const resolvedSeatColor =
