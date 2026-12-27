@@ -282,7 +282,7 @@ export function TopBar() {
           onClick={() => setMobileDrawerOpen(!isMobileDrawerOpen)}
           className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold shadow-lg transition-all active:scale-95 lg:hidden ${primaryCtaClass}`}
         >
-          {isMobileDrawerOpen ? 'Tutup' : 'Atur'}
+          {isMobileDrawerOpen ? 'Tutup' : 'Customize'}
         </button>
       </div>
       </div>
