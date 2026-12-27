@@ -25,6 +25,7 @@ export function CameraBar() {
   const exhaustStyle = useConfiguratorStore((s) => s.customLab.exhaustStyle);
   const hasInteracted = useConfiguratorStore((s) => s.hasInteracted);
   const isPanelCollapsed = useConfiguratorStore((s) => s.isPanelCollapsed);
+  const isMobileDrawerOpen = useConfiguratorStore((s) => s.isMobileDrawerOpen);
   const screenshotFn = useConfiguratorStore((s) => s.screenshotFn);
   const resetConfiguration = useConfiguratorStore((s) => s.resetConfiguration);
   const showToast = useConfiguratorStore((s) => s.showToast);
@@ -169,9 +170,9 @@ export function CameraBar() {
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-3 z-20 flex flex-col items-center gap-2 px-2.5 transition-all duration-300 sm:bottom-4 sm:px-3 lg:bottom-5 ${
-        isPanelCollapsed ? '' : 'lg:right-[372px]'
-      }`}
+      className={`pointer-events-none fixed inset-x-0 bottom-3 z-20 flex-col items-center gap-2 px-2.5 transition-all duration-300 sm:bottom-4 sm:px-3 lg:bottom-5 ${
+        isMobileDrawerOpen ? 'hidden lg:flex' : 'flex'
+      } ${isPanelCollapsed ? '' : 'lg:right-[372px]'}`}
     >
       {/* Live RPM Bar while revving */}
       {(isRevving || rpm > 920) && (

@@ -40,6 +40,7 @@ export function ShowroomClient({ vehicles, options }: ShowroomClientProps) {
   const setUser = useConfiguratorStore((s) => s.setUser);
   const setSavedConfigurations = useConfiguratorStore((s) => s.setSavedConfigurations);
   const showToast = useConfiguratorStore((s) => s.showToast);
+  const isMobileDrawerOpen = useConfiguratorStore((s) => s.isMobileDrawerOpen);
 
   useEffect(() => {
     hydrateCatalog(vehicles, options);
@@ -111,9 +112,13 @@ export function ShowroomClient({ vehicles, options }: ShowroomClientProps) {
   }, [setUser, setSavedConfigurations]);
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#121417]">
-      {/* Full-bleed 3D Showroom Viewport */}
-      <div className="h-full w-full">
+    <main className="relative h-[100dvh] w-screen overflow-hidden bg-[#121417]">
+      {/* 3D Showroom Viewport: full-bleed on desktop, split-screen top live preview on mobile when drawer is open */}
+      <div
+        className={`w-full transition-all duration-300 ease-out lg:h-full ${
+          isMobileDrawerOpen ? 'h-[46dvh]' : 'h-full'
+        }`}
+      >
         <Scene />
       </div>
 

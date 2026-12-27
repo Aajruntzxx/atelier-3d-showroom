@@ -267,6 +267,7 @@ export function ControlPanel() {
   const [showSaveInput, setShowSaveInput] = useState(false);
   const [saveAsNew, setSaveAsNew] = useState(false);
   const [configTitle, setConfigTitle] = useState('');
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -1729,24 +1730,27 @@ export function ControlPanel() {
       )}
 
       {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <div
-            className={`absolute inset-0 backdrop-blur-sm transition-colors duration-300 ${
-              isLight ? 'bg-[#121417]/35' : 'bg-black/60'
-            }`}
-            onClick={() => setMobileDrawerOpen(false)}
-          />
-          <aside
-            className={`absolute inset-x-0 bottom-0 flex max-h-[85dvh] h-[82vh] flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-colors duration-300 ${surfaceClass}`}
+        <aside
+          className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden rounded-t-3xl border-t shadow-2xl backdrop-blur-xl transition-all duration-300 ease-out lg:hidden ${
+            isMobileExpanded ? 'h-[78dvh]' : 'h-[54dvh]'
+          } ${surfaceClass}`}
+        >
+          {/* Non-blocking handle bar with Luas / Ringkas toggle */}
+          <button
+            type="button"
+            onClick={() => setIsMobileExpanded((prev) => !prev)}
+            className="flex shrink-0 items-center justify-center gap-2.5 py-2 active:opacity-70"
+            aria-label={isMobileExpanded ? 'Ringkas panel' : 'Perluas panel'}
           >
-            <div className="flex shrink-0 justify-center pt-2.5 pb-1">
-              <span
-                className={`h-1 w-10 rounded-full ${isLight ? 'bg-black/20' : 'bg-white/25'}`}
-              />
-            </div>
-            <div className="min-h-0 flex-1">{panelBody}</div>
-          </aside>
-        </div>
+            <span
+              className={`h-1 w-10 rounded-full ${isLight ? 'bg-black/25' : 'bg-white/30'}`}
+            />
+            <span className={`text-[9px] font-semibold uppercase tracking-[0.18em] ${mutedText}`}>
+              {isMobileExpanded ? 'Ringkas' : 'Luas'}
+            </span>
+          </button>
+          <div className="min-h-0 flex-1">{panelBody}</div>
+        </aside>
       )}
     </>
   );
