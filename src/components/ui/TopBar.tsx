@@ -63,100 +63,101 @@ export function TopBar() {
 
   return (
     <header
-      className={`pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 ${
+      className={`pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 py-3 transition-all duration-300 sm:px-5 sm:py-4 ${
         isPanelCollapsed ? '' : 'lg:pr-[388px]'
       }`}
     >
-      {/* Left: Minimal Text Brand & Vehicle Info */}
-      <div className="pointer-events-auto flex min-w-0 items-center gap-2">
-        <Link
-          href="/"
-          className={`flex min-h-[40px] shrink-0 items-center rounded-full border px-4 py-2 backdrop-blur-xl transition-all active:scale-95 ${glassClass}`}
-        >
-          <span className="font-display text-xs font-bold uppercase tracking-[0.22em]">
-            Atelier
-          </span>
-        </Link>
-
-        {activeVehicle && vehicles.length <= 1 ? (
-          <div
-            className={`hidden min-h-[40px] items-center rounded-full border px-4 py-1.5 text-left backdrop-blur-xl transition-colors duration-300 sm:flex ${glassClass}`}
+      <div className="flex w-full items-center justify-between gap-2">
+        {/* Left: Minimal Text Brand & Vehicle Info */}
+        <div className="pointer-events-auto flex min-w-0 items-center gap-2">
+          <Link
+            href="/"
+            className={`flex min-h-[40px] shrink-0 items-center rounded-full border px-4 py-2 backdrop-blur-xl transition-all active:scale-95 ${glassClass}`}
           >
-            <div>
-              <p className="text-xs font-semibold leading-tight tracking-wide">
-                {activeVehicle.name}
-              </p>
-              <p className={`text-[10px] leading-tight ${subtleText}`}>
-                {activeVehicle.year} · Mulai {formatCurrency(activeVehicle.base_price)}
-              </p>
-            </div>
-          </div>
-        ) : activeVehicle ? (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setVehicleMenuOpen((prev) => !prev);
-                setAccountMenuOpen(false);
-              }}
-              className={`flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-1.5 text-left backdrop-blur-xl transition-all active:scale-95 ${glassClass}`}
+            <span className="font-display text-xs font-bold uppercase tracking-[0.22em]">
+              Atelier
+            </span>
+          </Link>
+
+          {activeVehicle && vehicles.length <= 1 ? (
+            <div
+              className={`hidden min-h-[40px] items-center rounded-full border px-4 py-1.5 text-left backdrop-blur-xl transition-colors duration-300 sm:flex ${glassClass}`}
             >
               <div>
-                <p className="text-xs font-semibold leading-tight">{activeVehicle.name}</p>
-                <p className={`hidden text-[10px] leading-tight sm:block ${subtleText}`}>
-                  {activeVehicle.year} · {formatCurrency(activeVehicle.base_price)}
+                <p className="text-xs font-semibold leading-tight tracking-wide">
+                  {activeVehicle.name}
+                </p>
+                <p className={`text-[10px] leading-tight ${subtleText}`}>
+                  {activeVehicle.year} · Mulai {formatCurrency(activeVehicle.base_price)}
                 </p>
               </div>
-              <span className={`text-[10px] ${subtleText}`}>
-                {vehicleMenuOpen ? 'Tutup' : 'Pilih'}
-              </span>
-            </button>
-
-            {vehicleMenuOpen && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setVehicleMenuOpen(false)} />
-                <div
-                  className={`absolute left-0 top-12 z-20 w-72 overflow-hidden rounded-2xl border p-1.5 shadow-2xl backdrop-blur-xl ${menuClass}`}
-                >
-                  {vehicles.map((vehicle) => {
-                    const selected = vehicle.id === activeVehicle.id;
-                    return (
-                      <button
-                        key={vehicle.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveVehicle(vehicle.id);
-                          setVehicleMenuOpen(false);
-                        }}
-                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
-                          selected
-                            ? isLight
-                              ? 'bg-[#121417] text-[#F2EFE9]'
-                              : 'bg-white/15 text-[#F2EFE9]'
-                            : subtleBtn
-                        }`}
-                      >
-                        <div className="min-w-0 pr-2">
-                          <p className="truncate text-xs font-semibold">{vehicle.name}</p>
-                          <p className={`mt-0.5 text-[10px] ${selected ? 'opacity-80' : subtleText}`}>
-                            {vehicle.year} · {vehicle.specs.horsepower} hp
-                          </p>
-                        </div>
-                        <span className="font-mono text-[11px] font-semibold">
-                          {formatCurrency(vehicle.base_price)}
-                        </span>
-                      </button>
-                    );
-                  })}
+            </div>
+          ) : activeVehicle ? (
+            <div className="relative hidden sm:block">
+              <button
+                type="button"
+                onClick={() => {
+                  setVehicleMenuOpen((prev) => !prev);
+                  setAccountMenuOpen(false);
+                }}
+                className={`flex min-h-[40px] items-center gap-2 rounded-full border px-4 py-1.5 text-left backdrop-blur-xl transition-all active:scale-95 ${glassClass}`}
+              >
+                <div>
+                  <p className="text-xs font-semibold leading-tight">{activeVehicle.name}</p>
+                  <p className={`text-[10px] leading-tight ${subtleText}`}>
+                    {activeVehicle.year} · {formatCurrency(activeVehicle.base_price)}
+                  </p>
                 </div>
-              </>
-            )}
-          </div>
-        ) : null}
-      </div>
+                <span className={`text-[10px] ${subtleText}`}>
+                  {vehicleMenuOpen ? 'Tutup' : 'Pilih'}
+                </span>
+              </button>
 
-      {/* Right: Clean Text-Only Navigation */}
-      <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {vehicleMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-10" onClick={() => setVehicleMenuOpen(false)} />
+                  <div
+                    className={`absolute left-0 top-12 z-20 w-72 overflow-hidden rounded-2xl border p-1.5 shadow-2xl backdrop-blur-xl ${menuClass}`}
+                  >
+                    {vehicles.map((vehicle) => {
+                      const selected = vehicle.id === activeVehicle.id;
+                      return (
+                        <button
+                          key={vehicle.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveVehicle(vehicle.id);
+                            setVehicleMenuOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
+                            selected
+                              ? isLight
+                                ? 'bg-[#121417] text-[#F2EFE9]'
+                                : 'bg-white/15 text-[#F2EFE9]'
+                              : subtleBtn
+                          }`}
+                        >
+                          <div className="min-w-0 pr-2">
+                            <p className="truncate text-xs font-semibold">{vehicle.name}</p>
+                            <p className={`mt-0.5 text-[10px] ${selected ? 'opacity-80' : subtleText}`}>
+                              {vehicle.year} · {vehicle.specs.horsepower} hp
+                            </p>
+                          </div>
+                          <span className="shrink-0 font-mono text-[10px] font-semibold">
+                            {formatCurrency(vehicle.base_price)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Right: Clean Text-Only Navigation */}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         <Link
           href="/compare"
           className={`flex min-h-[40px] items-center rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-xl transition-all active:scale-95 sm:px-4 ${glassClass} ${subtleBtn}`}
@@ -284,6 +285,88 @@ export function TopBar() {
           {isMobileDrawerOpen ? 'Tutup' : 'Atur'}
         </button>
       </div>
+      </div>
+
+      {/* Mobile Vehicle Bar / Switcher (always visible on < sm screens!) */}
+      {activeVehicle && (
+        <div className="pointer-events-auto relative flex w-full sm:hidden">
+          {vehicles.length <= 1 ? (
+            <div
+              className={`flex w-full items-center justify-between gap-2 rounded-full border px-4 py-2 backdrop-blur-xl transition-colors duration-300 ${glassClass}`}
+            >
+              <p className="min-w-0 truncate text-xs font-semibold leading-tight">
+                {activeVehicle.name}
+              </p>
+              <span className={`shrink-0 font-mono text-[10px] font-medium ${subtleText}`}>
+                {formatCurrency(activeVehicle.base_price)}
+              </span>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setVehicleMenuOpen((prev) => !prev);
+                  setAccountMenuOpen(false);
+                }}
+                className={`flex w-full items-center justify-between gap-2 rounded-full border px-4 py-2 text-left backdrop-blur-xl transition-all active:scale-[0.99] ${glassClass}`}
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold leading-tight">
+                    {activeVehicle.name}
+                  </p>
+                  <p className={`text-[10px] leading-tight ${subtleText}`}>
+                    {activeVehicle.year} · {formatCurrency(activeVehicle.base_price)}
+                  </p>
+                </div>
+                <span className={`shrink-0 text-[10px] font-semibold uppercase tracking-wider ${subtleText}`}>
+                  {vehicleMenuOpen ? 'Tutup' : 'Ganti Mobil'}
+                </span>
+              </button>
+
+              {vehicleMenuOpen && (
+                <>
+                  <div className="fixed inset-0 z-10" onClick={() => setVehicleMenuOpen(false)} />
+                  <div
+                    className={`absolute inset-x-0 top-14 z-20 overflow-hidden rounded-2xl border p-1.5 shadow-2xl backdrop-blur-xl ${menuClass}`}
+                  >
+                    {vehicles.map((vehicle) => {
+                      const selected = vehicle.id === activeVehicle.id;
+                      return (
+                        <button
+                          key={vehicle.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveVehicle(vehicle.id);
+                            setVehicleMenuOpen(false);
+                          }}
+                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
+                            selected
+                              ? isLight
+                                ? 'bg-[#121417] text-[#F2EFE9]'
+                                : 'bg-white/15 text-[#F2EFE9]'
+                              : subtleBtn
+                          }`}
+                        >
+                          <div className="min-w-0 pr-2">
+                            <p className="truncate text-xs font-semibold">{vehicle.name}</p>
+                            <p className={`mt-0.5 text-[10px] ${selected ? 'opacity-80' : subtleText}`}>
+                              {vehicle.year} · {vehicle.specs.horsepower} hp
+                            </p>
+                          </div>
+                          <span className="shrink-0 font-mono text-[10px] font-semibold">
+                            {formatCurrency(vehicle.base_price)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      )}
     </header>
   );
 }

@@ -229,6 +229,7 @@ export function ControlPanel() {
   const vehicles = useConfiguratorStore((s) => s.vehicles);
   const options = useConfiguratorStore((s) => s.options);
   const activeVehicleId = useConfiguratorStore((s) => s.activeVehicleId);
+  const setActiveVehicle = useConfiguratorStore((s) => s.setActiveVehicle);
   const selectedOptions = useConfiguratorStore((s) => s.selectedOptions);
   const customLab = useConfiguratorStore((s) => s.customLab);
   const updateCustomLab = useConfiguratorStore((s) => s.updateCustomLab);
@@ -439,7 +440,7 @@ export function ControlPanel() {
       />
 
       {/* Panel Header */}
-      <div className="flex items-start justify-between px-5 pb-3 pt-4">
+      <div className="flex items-start justify-between gap-2 px-5 pb-3 pt-4">
         <div className="min-w-0">
           <p className={`text-[10px] font-semibold uppercase tracking-[0.22em] ${mutedText}`}>
             {uploadedModelName ? 'Model Kustom .GLB' : activeVehicle?.brand ?? 'BMW'}
@@ -459,15 +460,61 @@ export function ControlPanel() {
         >
           Tutup
         </button>
-        <button
-          type="button"
-          onClick={() => setMobileDrawerOpen(false)}
-          aria-label="Tutup panel"
-          className={`flex shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-medium lg:hidden ${secondaryBtn}`}
-        >
-          Tutup
-        </button>
+        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileDrawerOpen(false);
+              setAuthModalOpen(true);
+            }}
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${secondaryBtn}`}
+          >
+            {user ? user.email.split('@')[0] : 'Akun'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileDrawerOpen(false)}
+            aria-label="Tutup panel"
+            className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${secondaryBtn}`}
+          >
+            Tutup
+          </button>
+        </div>
       </div>
+
+      {/* Vehicle Switcher (always accessible on mobile drawer, and whenever > 1 car exists) */}
+      {activeVehicle && (
+        <div className={`px-4 pb-2.5 ${vehicles.length > 1 ? '' : 'lg:hidden'}`}>
+          <label className="sr-only" htmlFor="panel-vehicle-select">
+            Pilih Mobil
+          </label>
+          <div className="flex items-center gap-2">
+            <span className={`shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] ${mutedText}`}>
+              Mobil
+            </span>
+            <select
+              id="panel-vehicle-select"
+              value={activeVehicle.id}
+              onChange={(e) => setActiveVehicle(e.target.value)}
+              className={`min-w-0 flex-1 rounded-xl border px-3 py-2 text-xs font-semibold outline-none transition-colors ${
+                isLight
+                  ? 'border-black/15 bg-black/[0.04] text-[#121417] focus:border-[#121417]/50'
+                  : 'border-white/15 bg-white/[0.06] text-[#F2EFE9] focus:border-white/50'
+              }`}
+            >
+              {vehicles.map((v) => (
+                <option
+                  key={v.id}
+                  value={v.id}
+                  className={isLight ? 'bg-[#F2EFE9] text-[#121417]' : 'bg-[#1B1E23] text-[#F2EFE9]'}
+                >
+                  {v.name} ({v.year}) — {formatCurrency(v.base_price)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      )}
 
       {/* Active Editing Banner */}
       {editingConfigId && editingConfigTitle && (
@@ -491,9 +538,9 @@ export function ControlPanel() {
         </div>
       )}
 
-      {/* Unified Neutral 5-Step Guided Stepper */}
-      <div className="px-4 pb-3">
-        <div className="grid grid-cols-5 gap-1">
+      {/* Larger, Touch-Friendly Unified Neutral 5-Step Guided Stepper */}
+      <div className="px-4 pb-3.5">
+        <div className="grid grid-cols-5 gap-1.5">
           {STEPS.map((step, idx) => {
             const active = idx === stepIndex;
             const passed = idx < stepIndex;
@@ -502,22 +549,22 @@ export function ControlPanel() {
                 key={step.id}
                 type="button"
                 onClick={() => goToStep(idx)}
-                className={`flex flex-col items-center gap-1 rounded-xl border py-1.5 text-center transition-all ${
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-1.5 rounded-xl border px-1 py-2.5 text-center transition-all active:scale-[0.97] ${
                   active
                     ? isLight
-                      ? 'border-[#121417]/60 bg-[#121417]/10 text-[#121417]'
-                      : 'border-white/60 bg-white/[0.12] text-[#F2EFE9]'
+                      ? 'border-[#121417]/70 bg-[#121417]/10 text-[#121417] shadow-sm'
+                      : 'border-white/60 bg-white/15 text-[#F2EFE9] shadow-sm'
                     : passed
                     ? isLight
-                      ? 'border-black/10 bg-black/[0.03] text-[#121417]/80 hover:border-black/25'
-                      : 'border-white/10 bg-white/[0.04] text-[#F2EFE9]/75 hover:border-white/25'
+                      ? 'border-black/15 bg-black/[0.04] text-[#121417]/85 hover:border-black/30'
+                      : 'border-white/15 bg-white/5 text-[#F2EFE9]/85 hover:border-white/30'
                     : isLight
-                    ? 'border-transparent text-[#121417]/50 hover:bg-black/[0.03] hover:text-[#121417]'
-                    : 'border-transparent text-[#9A9DA0] hover:bg-white/[0.04] hover:text-[#F2EFE9]'
+                    ? 'border-black/5 bg-transparent text-[#121417]/65 hover:border-black/15 hover:bg-black/[0.04] hover:text-[#121417]'
+                    : 'border-white/5 bg-transparent text-[#9A9DA0] hover:border-white/15 hover:bg-white/5 hover:text-[#F2EFE9]'
                 }`}
               >
                 <span
-                  className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-semibold ${
+                  className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                     active
                       ? isLight
                         ? 'bg-[#121417] text-[#F2EFE9]'
@@ -527,13 +574,13 @@ export function ControlPanel() {
                         ? 'bg-[#121417]/20 text-[#121417]'
                         : 'bg-white/20 text-[#F2EFE9]'
                       : isLight
-                      ? 'bg-black/10 text-[#121417]/60'
+                      ? 'bg-black/10 text-[#121417]/70'
                       : 'bg-white/10 text-[#9A9DA0]'
                   }`}
                 >
                   {idx + 1}
                 </span>
-                <span className="text-[9px] font-medium leading-none tracking-tight">
+                <span className="max-w-full truncate text-[10px] font-semibold leading-tight tracking-tight sm:text-[10.5px]">
                   {step.label}
                 </span>
               </button>
