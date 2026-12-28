@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { useConfiguratorStore } from '@/store/useConfiguratorStore';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
@@ -297,7 +298,14 @@ export function AuthModal() {
           )}
 
           <p className="text-center text-[10px] leading-relaxed text-[#9A9DA0]">
-            Eksplorasi 3D, kustomisasi, test knalpot, dan perbandingan model tetap bebas tanpa login.
+            Eksplorasi 3D, kustomisasi, test knalpot, dan perbandingan model tetap bebas tanpa login.{' '}
+            <Link
+              href="/privacy"
+              onClick={handleClose}
+              className="underline underline-offset-2 hover:text-[#F2EFE9]"
+            >
+              Kebijakan Privasi
+            </Link>
           </p>
         </div>
       </div>
