@@ -130,6 +130,7 @@ Open http://localhost:3000.
 
 ```bash
 npm run typecheck   # TypeScript type check (tsc --noEmit)
+npm test            # Unit tests (Node.js native test runner)
 npm run lint        # ESLint
 npm run build       # Production build
 ```
