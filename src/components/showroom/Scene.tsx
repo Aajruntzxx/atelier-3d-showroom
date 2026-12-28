@@ -12,7 +12,7 @@ import { CameraRig } from './CameraRig';
 import { ShowroomEnvironment } from './ShowroomEnvironment';
 import type { WheelVariant } from '@/types/configurator';
 
-function ScreenshotBridge() {
+function ScreenshotBridge({ bgTop, bgBottom }: { bgTop: string; bgBottom: string }) {
   const { gl, scene, camera } = useThree();
   const registerScreenshotFn = useConfiguratorStore((s) => s.registerScreenshotFn);
 
@@ -20,14 +20,41 @@ function ScreenshotBridge() {
     const capture = () => {
       try {
         gl.render(scene, camera);
-        return gl.domElement.toDataURL('image/png', 1.0);
+        const src = gl.domElement;
+        const w = src.width;
+        const h = src.height;
+        if (w <= 0 || h <= 0) return src.toDataURL('image/png', 1.0);
+
+        const out = document.createElement('canvas');
+        out.width = w;
+        out.height = h;
+        const ctx = out.getContext('2d');
+        if (!ctx) return src.toDataURL('image/png', 1.0);
+
+        // Composite active studio radial gradient behind transparent WebGL canvas
+        const grad = ctx.createRadialGradient(
+          w * 0.5,
+          h * 0.44,
+          Math.min(w, h) * 0.05,
+          w * 0.5,
+          h * 0.44,
+          Math.max(w, h) * 0.8
+        );
+        grad.addColorStop(0, bgBottom);
+        grad.addColorStop(1, bgTop);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Draw rendered 3D showroom layer on top
+        ctx.drawImage(src, 0, 0, w, h);
+        return out.toDataURL('image/png', 1.0);
       } catch {
         return null;
       }
     };
     registerScreenshotFn(capture);
     return () => registerScreenshotFn(null);
-  }, [gl, scene, camera, registerScreenshotFn]);
+  }, [gl, scene, camera, registerScreenshotFn, bgTop, bgBottom]);
 
   return null;
 }
@@ -468,7 +495,7 @@ export default function Scene() {
             }}
           />
 
-          <ScreenshotBridge />
+          <ScreenshotBridge bgTop={bgTop} bgBottom={bgBottom} />
 
           {graphicsQuality !== 'performance' && (
             <EffectComposer multisampling={0}>
